@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analyze Code - AI Code Reviewer</title>
+<link rel="stylesheet" href="/static/style.css">
+<script>
+function copyCode(id){
+  var copyText = document.getElementById(id);
+  navigator.clipboard.writeText(copyText.innerText);
+  alert("Code copied!");
+}
+</script>
+</head>
+<body>
+<nav>
+<a href="/">Home</a>
+<a href="/analyze">Analyze</a>
+<a href="/about">About</a>
+</nav>
+
+<h2>Analyze Your Code</h2>
+
+<form method="POST">
+<select name="language">
+<option {% if language=="Python" %}selected{% endif %}>Python</option>
+<option {% if language=="C" %}selected{% endif %}>C</option>
+<option {% if language=="C++" %}selected{% endif %}>C++</option>
+<option {% if language=="Java" %}selected{% endif %}>Java</option>
+</select>
+<br><br>
+<textarea name="code" rows="10" cols="70">{{ code }}</textarea>
+<br><br>
+<button type="submit">Refine Code</button>
+</form>
+
+{% if refined_code %}
+<h3>Your Code</h3>
+<pre id="userCode">{{ code }}</pre>
+
+<h3>Optimized Code</h3>
+<pre id="optimizedCode">{{ refined_code }}</pre>
+<button onclick="copyCode('optimizedCode')">Copy Optimized Code</button>
+
+<h3>Error Explanation</h3>
+<ul>
+{% for e in explanation %}
+<li>{{ e }}</li>
+{% endfor %}
+</ul>
+
+<h3>Code Score: {{ score }}/10</h3>
+<h3>Estimated Time Complexity: {{ complexity }}</h3>
+{% endif %}
+
+<hr>
+<h2>AI Programming Assistant</h2>
+<form method="POST">
+<input type="text" name="question" placeholder="Ask programming question">
+<button type="submit">Ask</button>
+</form>
+<p>{{ reply }}</p>
+
+</body>
+</html>
